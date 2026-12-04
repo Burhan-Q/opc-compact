@@ -21,13 +21,6 @@ Copy or symlink the plugin files, keeping the `.ts` name — the directory scan 
 Auto compaction is OpenCode's own feature (default fires near ~85% usage); these plugins
 only add the model-callable tool and the usage ladder.
 
-## npm distribution (planned)
-
-The package name will be `opc-compact`; once published, consumers add
-`"plugins": ["opc-compact"]` to `opencode.json` and OpenCode fetches, caches, and loads it
-itself. Publishing details and open questions (e.g. multi-plugin-per-package loading) are
-in `.ref/plans/2026-12-04_threshold-config-and-publishing.md` — not yet published.
-
 ## License
 
 MIT
