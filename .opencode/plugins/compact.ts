@@ -24,9 +24,10 @@ export default {
 				name: "compact",
 				description: [
 					"Free context room by summarizing older conversation; takes effect at the next step boundary.",
-					"Call it: right after launching work that will run for a while (the prompt cache dies while waiting, so compacting now makes every later request cheaper);",
-					"before starting a large task; when the conversation is long and much of it is no longer needed.",
-					"Repeated requests while one is pending merge into it, so no harm calling twice.",
+					"There is no usage threshold: compact whenever it makes work cheaper or cleaner, on your judgment —",
+					"right after launching work that will run for a while (the prompt cache dies while waiting, so compacting now makes every later request cheaper);",
+					"before starting a large task; after finishing a phase of work whose details upcoming work no longer needs, even at modest context usage.",
+					"The summary request reuses a warm prompt cache, so acting early is cheap. Repeated requests while one is pending merge into it.",
 				].join(" "),
 				input: { type: "object", properties: {}, additionalProperties: false },
 				execute: async (_, context) => {
