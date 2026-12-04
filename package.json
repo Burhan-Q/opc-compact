@@ -1,0 +1,30 @@
+{
+	"name": "opencode-plugin-compact",
+	"version": "0.1.0",
+	"description": "OpenCode plugin that gives the model a compact tool to free context room when it decides to.",
+	"keywords": [
+		"opencode-plugin",
+		"opencode",
+		"compaction",
+		"context"
+	],
+	"license": "MIT",
+	"type": "module",
+	"main": "./.opencode/plugins/compact.ts",
+	"exports": {
+		".": "./.opencode/plugins/compact.ts",
+		"./plugin": "./.opencode/plugins/compact.ts"
+	},
+	"files": [
+		".opencode/",
+		"README.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"check": "biome check .",
+		"fix": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2"
+	}
+}
