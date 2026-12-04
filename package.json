@@ -1,7 +1,7 @@
 {
-	"name": "opencode-plugin-compact",
+	"name": "opc-compact",
 	"version": "0.1.0",
-	"description": "OpenCode plugin that gives the model a compact tool to free context room when it decides to.",
+	"description": "OpenCode plugins for model-driven context compaction: a compact tool plus context-usage markers.",
 	"keywords": [
 		"opencode-plugin",
 		"opencode",
