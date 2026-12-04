@@ -5,7 +5,7 @@
 // `session.step.ended` event (it carries the step's TokenUsage) and injects a
 // synthetic marker at every 10% context band starting at 20%.
 //
-// Design decisions, verified 2026-12-04 (see .ref/plans/):
+// Design decisions, verified 2026-12-04 against OpenCode 2.2.5:
 // - Appending a message is cache-friendly; mutating system instructions is not.
 // - `resume: false` admits the marker without waking an idle session — it
 //   delivers on the session's next run instead of billing a read-only turn.

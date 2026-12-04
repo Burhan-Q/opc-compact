@@ -9,9 +9,8 @@
 //
 // The cheapest moment is right after launching work that will outlive the
 // prompt cache TTL: the summary request then reuses the still-warm cache.
-// The tool description carries that heuristic plus the anti-eagerness
-// wording ("for a while", "no longer needed") — verified design decisions,
-// see .ref/plans/.
+// The tool description carries that heuristic plus the judgment-gate wording
+// ("for a while", "even at modest context usage") — verified design decisions.
 //
 // Load path rule: the plugin directory scan only admits .ts/.js files
 // (.mjs is silently skipped there — opc-monty lesson), so this file stays .ts.
