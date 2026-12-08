@@ -21,8 +21,10 @@
 // - Band state resets on compaction end; upward-crossing-only avoids
 //   duplicate markers from per-step usage variance; re-orientation is deduped
 //   on the durable event id.
-// - Percent uses the TUI footer formula: input + output + reasoning +
-//   cache.read + cache.write over the model's limit.context.
+// - Percent uses the TUI footer token formula (input + output + reasoning +
+//   cache.read + cache.write) over the compaction window: limit.input capped
+//   at limit.context, whichever exists if only one — the same base auto
+//   compaction triggers against, so the ladder matches that threshold.
 //
 // Load rule: must keep the .ts name (the plugin directory scan silently skips
 // .mjs files — opc-monty lesson).
@@ -65,17 +67,23 @@ export default {
 				}
 				try {
 					const session = await ctx.session.get({ sessionID: event.data.sessionID });
-					if (session.directory && session.directory !== ctx.location.directory) continue;
+					if (session.location?.directory !== ctx.location.directory) continue;
 					if (!session.model) continue;
 					const model = (await ctx.model.list()).find(
 						(m) => m.providerID === session.model.providerID && m.id === session.model.id,
 					);
-					const limit = model?.limit?.context;
-					if (!limit) continue;
+					// Compaction window: limit.input capped at limit.context (whichever
+					// exists if only one is set) — the base auto compaction triggers against.
+					const { input, context } = model?.limit ?? {};
+					const window =
+						input != null && context != null
+							? Math.min(input, context)
+							: (input ?? context);
+					if (!window) continue;
 					const t = event.data.tokens;
 					const used = t.input + t.output + t.reasoning + t.cache.read + t.cache.write;
 					if (used <= 0) continue;
-					const percent = Math.round((used / limit) * 100);
+					const percent = Math.round((used / window) * 100);
 					const band = Math.floor(percent / 10) * 10;
 					const last = bands.get(event.data.sessionID) ?? 0;
 					if (band < 20 || band <= last) continue;
@@ -83,7 +91,7 @@ export default {
 					await inject(
 						event.data.sessionID,
 						"context-usage marker",
-						`Context usage: ~${percent}% (${used} of ${limit} tokens). Check: (1) is the current ` +
+						`Context usage: ~${percent}% (${used} of ${window} tokens). Check: (1) is the current ` +
 							"sub-task a closed unit? (2) could its outcome so far be kept as 3-5 citable facts? " +
 							"(3) has there been real progress since the last marker? (4) are you stuck repeating " +
 							"failed attempts? If 1-2 hold, or 4 does, and nothing still-needed lives only in this " +
