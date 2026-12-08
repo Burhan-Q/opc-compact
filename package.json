@@ -10,12 +10,12 @@
 	],
 	"license": "MIT",
 	"type": "module",
-	"main": "./.opencode/plugins/compact.ts",
+	"main": "./index.ts",
 	"exports": {
-		".": "./.opencode/plugins/compact.ts",
-		"./plugin": "./.opencode/plugins/compact.ts"
+		".": "./index.ts"
 	},
 	"files": [
+		"index.ts",
 		".opencode/",
 		"README.md",
 		"LICENSE"

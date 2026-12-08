@@ -12,11 +12,19 @@ Two OpenCode plugins around context compaction:
 
 ## Install
 
-Copy or symlink the plugin files, keeping the `.ts` name — the directory scan skips
-`.mjs` files silently:
-
-- project-scoped: `<project>/.opencode/plugins/`
-- global (all projects): `~/.config/opencode/plugins/`
+- **Directory load — one plugin with everything:** point OpenCode at this
+  repository root: add `"plugins": ["<path to this repo>"]` to `opencode.json(c)`,
+  or copy/symlink the repo directory into `<project>/.opencode/plugins/` or
+  `~/.config/opencode/plugins/`. Registers a single `opc-compact` plugin covering
+  the compact tool, the usage markers, and the summary-quality hook. Do not
+  combine this with per-file loads of the same components (double registration).
+- **Per-file load — independent plugins:** copy or symlink the three `.ts` files
+  from `.opencode/plugins/` into `<project>/.opencode/plugins/` (project-scoped)
+  or `~/.config/opencode/plugins/` (global). Keep the `.ts` names — the directory
+  scan skips `.mjs` files silently. Each file is its own plugin: `opc-compact`
+  (tool), `opc-compact-usage` (markers), `opc-compact-summary-quality` (hook).
+  Full capability needs all three. Check installed plugins with
+  `opencode api get /api/plugin`.
 
 Auto compaction is OpenCode's own feature (default fires near ~85% usage); these plugins
 only add the model-callable tool and the usage ladder.
