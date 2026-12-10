@@ -1,5 +1,12 @@
 # opc-compact
 
+<img
+  width="1280"
+  height="720"
+  alt="opc-compact-demo"
+  src="https://github.com/user-attachments/assets/eaa3b1e9-32a8-43f1-9569-2a186206419f"
+  />
+
 One OpenCode plugin around context compaction, three components:
 
 - **compact** — gives the model a `compact` tool: it can admit a compaction itself,
