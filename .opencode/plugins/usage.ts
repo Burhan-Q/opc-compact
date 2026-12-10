@@ -36,7 +36,7 @@
 //   compaction triggers against that.
 //
 // Load rule: must keep the .ts name (the plugin directory scan silently skips
-// .mjs files — opc-monty lesson).
+// .mjs files).
 
 const REORIENT =
 	"Compaction completed. Before continuing: re-derive your active obligations from the " +

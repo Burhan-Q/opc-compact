@@ -14,8 +14,9 @@ Two OpenCode plugins around context compaction:
 
 - **Directory load — one plugin with everything:** point OpenCode at this
   repository root: add `"plugins": ["<path to this repo>"]` to `opencode.json(c)`,
-  or copy/symlink the repo directory into `<project>/.opencode/plugins/` or
-  `~/.config/opencode/plugins/`. Registers a single `opc-compact` plugin covering
+  copy/symlink the repo directory into `<project>/.opencode/plugins/` or
+  `~/.config/opencode/plugins/`, or symlink `index.ts` as any `name.ts` file
+  into a plugins directory. Registers a single `opc-compact` plugin covering
   the compact tool, the usage markers, and the summary-quality hook. Do not
   combine this with per-file loads of the same components (double registration).
 - **Per-file load — independent plugins:** copy or symlink the three `.ts` files

@@ -16,7 +16,7 @@
 // explicit justification, which lands in the transcript the summarizer sees.
 //
 // Load path rule: the plugin directory scan only admits .ts/.js files
-// (.mjs is silently skipped there — opc-monty lesson), so this file stays .ts.
+// (.mjs is silently skipped), so this file stays .ts.
 
 export default {
 	id: "opc-compact",

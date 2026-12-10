@@ -14,7 +14,8 @@
 // OpenCode appends its own instructions after hooks run
 // (SessionCompaction extends SessionContext, which exposes mutable `system`).
 //
-// Kill switch: remove this file's symlink from ~/.config/opencode/plugins/.
+// Kill switch: per-file installs, remove this file's symlink; as one package,
+// remove this component's import in index.ts.
 // Load rule: must keep the .ts name (directory scan skips .mjs).
 
 const REQUIREMENTS = [
