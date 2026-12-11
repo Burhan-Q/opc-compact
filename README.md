@@ -71,36 +71,50 @@ ln -s "$(pwd)/index.ts" ~/.config/opencode/plugins/opc-compact.ts
 
 The plugin is composed of three components:
 
-- `compact`: registers the OpenCode `/compact` command as a too the model can call.
+<details><summary><code>compact</code>: registers the OpenCode <code>/compact</code> command as a
+  tool the model can call.</summary><br>
+
   - The model triggers a compaction itself, no defined usage threshold.
   - OpenCode applies the compaction at the next safe step boundary.
   - Repeated compaction requests merge into a single pending one.
 
-- `usage`: injects context-usage percentage markers, indicating the %-used of the context window.
+</details>
+
+<details><summary><code>usage</code>: injects context-usage percentage markers, indicating the
+  %-used of the context window.</summary><br>
+
   - Starting at 20%, a marker message is sent every 10%, no estimated usage guessing.
+
   - Model provided with a "compact-or-continue" checklist:
     - Is the current sub-task completed as a self-contained unit?
     - Could its outcome so far fit in 3–5 citable facts?
     - Has there been real progress since the last marker?
     - Is the model stuck repeating failed attempts?
+
   - After each compaction, one re-orientation marker tells the model to:
     - Re-derive its active obligations from the summary.
     - Re-read files before editing them.
     - Treat removed reasoning and tool output as unverified until checked.
     - Do not re-run searches whose results are recorded.
 
-- `summary-quality`: a hook that appends priority requirements to the compaction summary prompt.
+</details>
+
+<details><summary><code>summary-quality</code>: a hook that appends priority requirements to the
+  compaction summary prompt.</summary><br>
+
   - Keep constraints, rules, and how-to-work directives verbatim.
   - Record exact paths, commands, errors, and workspace state.
   - List findings and mistakes before remaining actions.
   - Keep the stated next action consistent with the recorded state.
   - State what the compaction removed and what needs re-verification.
 
+</details>
+
 ## Why this design
 
 - **Tool & markers, not a threshold**
-  - A `compact` tool without a checklist performs like a fixed-interval schedule, 5.4 points below
-    the full system ([SelfCompact][self-compact]).
+  - A `compact` tool without a checklist performs like a fixed-interval schedule, 5.4 points
+    below the full system ([SelfCompact][self-compact]).
   - Models judge their own context state poorly, so the markers supply the measured number
     ([SelfCompact][self-compact]).
   - Proactive compaction improved results without context overflow; length-triggered compaction
