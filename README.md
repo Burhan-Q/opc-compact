@@ -34,13 +34,11 @@ or manually add to plugins list in your OpenCode config file:
 - A bare `github:Burhan-Q/opc-compact` or `#v0.1.0` tag stays on the version it installed until
   `opencode plugin update`; a full commit hash is pinned permanently.
 
-### Directory load (combined)
+### Add via path
 
 Registers a single `opc-compact` plugin covering the compact tool, the usage markers, and the
-summary-quality hook.
-
-You can create a symlink to the cloned repo into the OpenCode plugins directory, either globally
-(recommended) or per-project.
+summary-quality hook. You can create a symlink to the cloned repo into the OpenCode plugins
+directory, either globally (recommended) or per-project.
 
 ```sh
 git clone https://github.com/Burhan-Q/opc-compact.git
@@ -53,7 +51,8 @@ ln -s $(pwd) ~/.config/opencode/plugins/
 ln -s $(pwd) /path/to/project/.opencode/plugins/
 ```
 
-You can also include the path to plugin repo in the global or local `opncode.json(c)` config.
+You can instead include the path to plugin repo in the global or local `opncode.json(c)` config.
+This is not required if the symlink of the directory was created.
 
 ```json
 {
